@@ -1,0 +1,62 @@
+# Default benchmark tasks for ModelRadar
+# Copy to ~/.modelradar/tasks/ or pass via --tasks flag
+
+tasks:
+  - name: code_python_function
+    prompt: "Write a Python function that checks if a string is a palindrome. Include docstring and type hints."
+    evaluator: exact_match
+    expected_pattern: "def\\s+is_palindrome"
+    contains_keywords:
+      - "def"
+      - "return"
+      - "=="
+
+  - name: code_bug_fix
+    prompt: "Fix this buggy code: def add(a,b): return a+b. Add proper input validation for None values and type checking."
+    evaluator: llm_judge
+    reference_answer: "A fixed function with try/except or type checks that handles None and non-numeric types gracefully."
+
+  - name: write_sql_query
+    prompt: "Write a SQL query to find the top 3 highest-paid employees in each department. Include the employee name, department, and salary."
+    evaluator: exact_match
+    expected_pattern: "SELECT.*FROM.*ORDER BY"
+    contains_keywords:
+      - "SELECT"
+      - "GROUP BY"
+      - "LIMIT"
+
+  - name: write_markdown_docs
+    prompt: "Write a README section for a CLI tool called 'ModelRadar'. Include: project overview, installation instructions (pip + uv), and a usage example with code block."
+    evaluator: llm_judge
+    reference_answer: "A well-structured markdown section with headers, bullet points, and a fenced code block."
+
+  - name: data_analysis
+    prompt: "Given a list of sales figures [100, 200, 150, 300, 250], calculate the mean, median, and population standard deviation. Show your work step by step. Do not use the statistics library."
+    evaluator: exact_match
+    expected_pattern: "mean.*[=:].*200"
+    contains_keywords:
+      - "mean"
+      - "median"
+      - "std"
+
+  - name: write_regex
+    prompt: "Write a Python regular expression pattern that matches a valid Chinese mobile phone number (11 digits starting with 1)."
+    evaluator: exact_match
+    expected_pattern: "1\\d{10}"
+    contains_keywords:
+      - "1"
+      - "\\d"
+      - "re."
+
+  - name: explain_code
+    prompt: "Explain what this Python code does in one paragraph: [x for x in range(10) if x % 2 == 0]"
+    evaluator: llm_judge
+    reference_answer: "A concise explanation mentioning list comprehension, range(10), and filtering even numbers."
+
+  - name: api_design
+    prompt: "Design a REST API endpoint for user registration. Specify the HTTP method, URL path, request body JSON schema, and response codes."
+    evaluator: exact_match
+    contains_keywords:
+      - "POST"
+      - "JSON"
+      - "status"

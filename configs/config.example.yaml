@@ -1,0 +1,23 @@
+# ModelRadar Config Example
+# Copy to config.yaml and customize
+
+models:
+  - openai/gpt-4o-mini
+  - anthropic/claude-3-5-haiku
+  - deepseek/deepseek-chat
+
+judge_model: openai/gpt-4o-mini
+
+temperature: 0.7
+max_tokens: 2048
+
+# Optional cost limit per run in USD
+# cost_limit: 1.0
+
+# Output settings
+output: ./results.db
+# report_html: ./benchmark_report.html
+
+tasks:
+  # Tasks are loaded from tasks/default.yaml by default
+  # Or specify a custom tasks file via --tasks flag
